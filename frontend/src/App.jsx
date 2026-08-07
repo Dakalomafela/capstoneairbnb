@@ -1,15 +1,15 @@
-﻿import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import LocationPage from "./pages/LocationPage";
 import ListingDetails from "./pages/ListingDetails";
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Dashboard from "./pages/Dashboard";
 import MyReservations from "./pages/MyReservations";
 import CreateListing from "./pages/CreateListing";
 import EditListing from "./pages/EditListing";
 import ReservationsPage from "./pages/Reservationspage";
 import MyHotelList from "./pages/Myhotellist";
-import AdminSignup from './pages/AdminSignup';
 
 function App() {
   return (
@@ -21,11 +21,11 @@ function App() {
         <Route path="/my-listings" element={<MyHotelList />} />
         <Route path="/reservations" element={<ReservationsPage />} />
         <Route path="/create-listing" element={<CreateListing />} />
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/reservations" element={<MyReservations />} />
-        <Route path="/admin/listings/edit/:id" element={<EditListing />} />
-        <Route path="/admin/signup" element={<AdminSignup />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/host-reservations" element={<MyReservations />} />
+        <Route path="/listings/edit/:id" element={<EditListing />} />
         <Route path="*" element={<Home />} />  {/* THIS MUST BE LAST! */}
       </Routes>
     </BrowserRouter>

@@ -11,9 +11,9 @@ export default function MyReservations() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const token = localStorage.getItem('adminToken');
+    const token = localStorage.getItem('token');
     if (!token) {
-      navigate('/admin/login');
+      navigate('/login');
       return;
     }
 
@@ -52,7 +52,7 @@ export default function MyReservations() {
   const handleDelete = async (id) => {
     if (!confirm('Cancel this reservation?')) return;
     try {
-      const token = localStorage.getItem('adminToken');
+      const token = localStorage.getItem('token');
       await fetch(apiUrl(`/api/reservations/${id}`), {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
@@ -77,7 +77,7 @@ export default function MyReservations() {
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <button onClick={() => navigate('/admin/dashboard')} className="p-2 hover:bg-gray-100 rounded-lg transition">
+            <button onClick={() => navigate('/dashboard')} className="p-2 hover:bg-gray-100 rounded-lg transition">
               <ArrowLeft size={20} />
             </button>
             <h1 className="text-xl font-bold text-gray-900">My Reservations</h1>
@@ -91,7 +91,7 @@ export default function MyReservations() {
               Create Listing
             </button>
             <button 
-              onClick={() => navigate('/admin/dashboard')}
+              onClick={() => navigate('/dashboard')}
               className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition"
             >
               <LayoutDashboard size={18} />

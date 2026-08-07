@@ -15,7 +15,7 @@ export default function ReservationsPage() {
 
   const fetchReservations = async () => {
     try {
-      const token = localStorage.getItem("adminToken");
+      const token = localStorage.getItem("token");
       const res = await fetch(apiUrl("/api/reservations"), {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -66,7 +66,7 @@ export default function ReservationsPage() {
   const handleCancel = async (id) => {
     if (!window.confirm("Are you sure you want to cancel this reservation?")) return;
     try {
-      const token = localStorage.getItem("adminToken");
+      const token = localStorage.getItem("token");
       const res = await fetch(apiUrl(`/api/reservations/${id}`), {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
@@ -103,19 +103,19 @@ export default function ReservationsPage() {
           {/* Nav Links */}
           <div className="flex items-center gap-6">
             <button
-              onClick={() => navigate("/admin/reservations")}
+              onClick={() => navigate("/host-reservations")}
               className="text-sm font-semibold text-gray-900"
             >
               View Reservations
             </button>
             <button
-              onClick={() => navigate("/admin/dashboard")}
+              onClick={() => navigate("/dashboard")}
               className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
             >
               View Listings
             </button>
             <button
-              onClick={() => navigate("/admin/create-listing")}
+              onClick={() => navigate("/create-listing")}
               className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
             >
               Create Listing

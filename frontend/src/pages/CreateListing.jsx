@@ -74,9 +74,9 @@ export default function CreateListing() {
     setLoading(true);
     setError("");
 
-    const token = localStorage.getItem("adminToken");
+    const token = localStorage.getItem("token");
     if (!token) {
-      navigate("/admin/login");
+      navigate("/login");
       return;
     }
 
@@ -104,7 +104,7 @@ export default function CreateListing() {
       }
 
       setSuccess(true);
-      setTimeout(() => navigate("/admin/dashboard"), 1500);
+      setTimeout(() => navigate("/dashboard"), 1500);
     } catch (err) {
       setError(err.message || "Something went wrong");
     } finally {
@@ -140,7 +140,7 @@ export default function CreateListing() {
         {/* View my listings link */}
         <div className="max-w-5xl mx-auto px-6 pb-3">
           <button 
-            onClick={() => navigate("/admin/dashboard")}
+            onClick={() => navigate("/dashboard")}
             className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
           >
             View my listings
@@ -389,7 +389,7 @@ export default function CreateListing() {
             </button>
             <button
               type="button"
-              onClick={() => navigate("/admin/dashboard")}
+              onClick={() => navigate("/dashboard")}
               className="px-10 py-3 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg transition-colors"
             >
               Cancel

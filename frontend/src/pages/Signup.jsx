@@ -3,11 +3,12 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, User, ShieldCheck } from 'lucide-react';
 import { apiUrl } from '../api';
 
-export default function AdminSignup() {
+export default function Signup() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [wantsToHost, setWantsToHost] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -28,15 +29,25 @@ export default function AdminSignup() {
       const res = await fetch(apiUrl('/api/users/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: name, email, password, role: 'admin' })
+        body: JSON.stringify({
+          username: name,
+          email,
+          password,
+          role: wantsToHost ? 'host' : 'user',
+        })
       });
-      const data = await res.json();
-      if (data.token) {
-        localStorage.setItem('adminToken', data.token);
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok && data.token) {
+        localStorage.setItem('token', data.token);
         localStorage.setItem('user', JSON.stringify(data.user));
-        navigate('/admin/dashboard');
+        navigate('/');
       } else {
-        setError(data.error || 'Registration failed');
+        const backendMessage =
+          data.message ||
+          data.error ||
+          (Array.isArray(data.errors) ? data.errors.map((e) => e.msg).join(', ') : '');
+        setError(backendMessage || `Registration failed (status ${res.status})`);
       }
     } catch {
       setError('Connection error');
@@ -64,7 +75,7 @@ export default function AdminSignup() {
           </Link>
           <div>
             <h2 className="text-4xl font-bold mb-4 leading-tight">Join our<br/>community</h2>
-            <p className="text-white/80 text-lg">Start managing properties and growing your business today.</p>
+            <p className="text-white/80 text-lg">Book unique stays around the world, or list your own place and start hosting.</p>
           </div>
           <div className="flex items-center gap-2 text-sm text-white/60">
             <ShieldCheck size={16} />
@@ -85,7 +96,7 @@ export default function AdminSignup() {
 
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Create account</h1>
-            <p className="text-gray-500">Sign up to get started as an admin</p>
+            <p className="text-gray-500">Sign up to start booking or hosting</p>
           </div>
 
           {error && (
@@ -107,6 +118,7 @@ export default function AdminSignup() {
                   placeholder="John Doe"
                   className="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF5A5F]/20 focus:border-[#FF5A5F] transition-all"
                   required
+                  minLength={3}
                 />
               </div>
             </div>
@@ -164,6 +176,16 @@ export default function AdminSignup() {
               </div>
             </div>
 
+            <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-600">
+              <input
+                type="checkbox"
+                checked={wantsToHost}
+                onChange={(e) => setWantsToHost(e.target.checked)}
+                className="w-4 h-4 rounded border-gray-300 text-[#FF5A5F] focus:ring-[#FF5A5F]"
+              />
+              I want to list my own place (host account)
+            </label>
+
             <button 
               type="submit" 
               disabled={loading}
@@ -183,7 +205,7 @@ export default function AdminSignup() {
           <div className="mt-8 pt-6 border-t text-center">
             <p className="text-gray-500 text-sm">
               Already have an account?{' '}
-              <Link to="/admin/login" className="text-[#FF5A5F] font-semibold hover:underline">
+              <Link to="/login" className="text-[#FF5A5F] font-semibold hover:underline">
                 Sign in
               </Link>
             </p>

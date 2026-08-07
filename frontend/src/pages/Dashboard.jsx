@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Plus, Edit, Trash2, LogOut, Home, Calendar, Search, LayoutDashboard, ImageIcon } from 'lucide-react';
 import { apiUrl } from '../api';
 
-export default function AdminDashboard() {
+export default function Dashboard() {
   const [listings, setListings] = useState([]);
   const [filtered, setFiltered] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -11,9 +11,9 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const token = localStorage.getItem('adminToken');
+    const token = localStorage.getItem('token');
     if (!token) {
-      navigate('/admin/login');
+      navigate('/login');
       return;
     }
 
@@ -66,7 +66,7 @@ export default function AdminDashboard() {
 
   const handleDelete = async (id) => {
     if (!confirm('Are you sure you want to delete this listing?')) return;
-    const token = localStorage.getItem('adminToken');
+    const token = localStorage.getItem('token');
     try {
       const res = await fetch(apiUrl(`/api/accommodations/${id}`), {
         method: 'DELETE',
@@ -82,9 +82,9 @@ export default function AdminDashboard() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('adminToken');
+    localStorage.removeItem('token');
     localStorage.removeItem('user');
-    navigate('/admin/login');
+    navigate('/login');
   };
 
   const navItem = (label, icon, path, active = false) => (
@@ -106,16 +106,16 @@ export default function AdminDashboard() {
       {/* Sidebar */}
       <aside className="w-64 bg-white h-screen border-r border-gray-200 flex flex-col sticky top-0">
         <div className="p-6">
-          <h2 className="text-2xl font-bold text-rose-500 tracking-tight">Admin Panel</h2>
+          <h2 className="text-2xl font-bold text-rose-500 tracking-tight">Dashboard</h2>
           <p className="text-xs text-gray-400 mt-1">Manage your listings</p>
         </div>
 
         <nav className="flex-1 px-4 space-y-1">
-          {navItem('Dashboard', <LayoutDashboard size={18} />, '/admin/dashboard', true)}
+          {navItem('Dashboard', <LayoutDashboard size={18} />, '/dashboard', true)}
           {navItem('My Listings', <Home size={18} />, '/my-listings')}
           {navItem('Create Listing', <Plus size={18} />, '/create-listing')}
           {navItem('Reservations', <Calendar size={18} />, '/reservations')}
-          {navItem('Admin Reservations', <Calendar size={18} />, '/admin/reservations')}
+          {navItem('All Reservations', <Calendar size={18} />, '/host-reservations')}
         </nav>
 
         <div className="p-4 border-t border-gray-100">
@@ -224,7 +224,7 @@ export default function AdminDashboard() {
                         <td className="p-5 text-right">
                           <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                             <button
-                              onClick={() => navigate(`/admin/listings/edit/${listing.id}`)}
+                              onClick={() => navigate(`/listings/edit/${listing.id}`)}
                               className="p-2 text-gray-500 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all"
                               title="Edit"
                             >

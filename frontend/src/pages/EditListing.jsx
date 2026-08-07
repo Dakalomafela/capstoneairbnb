@@ -22,9 +22,9 @@ export default function EditListing() {
   });
 
   useEffect(() => {
-    const token = localStorage.getItem("adminToken");
+    const token = localStorage.getItem("token");
     if (!token) {
-      navigate("/admin/login");
+      navigate("/login");
       return;
     }
 
@@ -63,7 +63,7 @@ export default function EditListing() {
     setSaving(true);
     setError("");
 
-    const token = localStorage.getItem("adminToken");
+    const token = localStorage.getItem("token");
     try {
       const res = await fetch(apiUrl(`/api/accommodations/${id}`), {
         method: "PUT",
@@ -81,7 +81,7 @@ export default function EditListing() {
       });
 
       if (!res.ok) throw new Error("Failed to update listing");
-      navigate("/admin/dashboard");
+      navigate("/dashboard");
     } catch (err) {
       setError(err.message);
       setSaving(false);
@@ -90,14 +90,14 @@ export default function EditListing() {
 
   const handleDelete = async () => {
     if (!confirm("Are you sure you want to delete this listing?")) return;
-    const token = localStorage.getItem("adminToken");
+    const token = localStorage.getItem("token");
     try {
       const res = await fetch(apiUrl(`/api/accommodations/${id}`), {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) throw new Error("Delete failed");
-      navigate("/admin/dashboard");
+      navigate("/dashboard");
     } catch (err) {
       setError(err.message);
     }
@@ -120,7 +120,7 @@ export default function EditListing() {
         <div className="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button
-              onClick={() => navigate("/admin/dashboard")}
+              onClick={() => navigate("/dashboard")}
               className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
             >
               <ArrowLeft size={20} className="text-gray-600" />
@@ -230,7 +230,7 @@ export default function EditListing() {
             </button>
             <button
               type="button"
-              onClick={() => navigate("/admin/dashboard")}
+              onClick={() => navigate("/dashboard")}
               className="px-6 py-3 border border-gray-200 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition-all"
             >
               Cancel

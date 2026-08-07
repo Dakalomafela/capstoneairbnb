@@ -15,8 +15,30 @@ export default function Home() {
   const [checkOut, setCheckOut] = useState('');
   const [guests, setGuests] = useState('');
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
-  
+
+  const [currentUser, setCurrentUser] = useState(null);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    const storedUser = localStorage.getItem('user');
+    if (token && storedUser) {
+      try {
+        setCurrentUser(JSON.parse(storedUser));
+      } catch {
+        setCurrentUser(null);
+      }
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setCurrentUser(null);
+    setShowUserMenu(false);
+  };
 
   useEffect(() => {
     fetch(apiUrl('/api/accommodations'))
@@ -269,19 +291,66 @@ export default function Home() {
               <Link to="/create-listing" className="hidden md:block text-sm font-medium hover:bg-gray-800 px-3 py-1.5 rounded-full cursor-pointer transition">
                 Airbnb your home
               </Link>
-              <Link to="/admin/login" className="hidden md:block text-sm font-medium hover:bg-gray-800 px-3 py-1.5 rounded-full cursor-pointer transition">
-                Log in
-              </Link>
-              <button className="flex items-center gap-1 bg-white text-black rounded-full px-2 py-1 hover:bg-gray-200 transition">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-                <div className="bg-gray-500 rounded-full p-0.5">
-                  <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              {!currentUser && (
+                <Link to="/login" className="hidden md:block text-sm font-medium hover:bg-gray-800 px-3 py-1.5 rounded-full cursor-pointer transition">
+                  Log in
+                </Link>
+              )}
+              <div className="relative">
+                <button
+                  onClick={() => setShowUserMenu((v) => !v)}
+                  className="flex items-center gap-1 bg-white text-black rounded-full px-2 py-1 hover:bg-gray-200 transition"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
-                </div>
-              </button>
+                  {currentUser ? (
+                    <div className="bg-[#FF5A5F] rounded-full w-6 h-6 flex items-center justify-center text-white text-xs font-semibold">
+                      {(currentUser.username || currentUser.email || '?').charAt(0).toUpperCase()}
+                    </div>
+                  ) : (
+                    <div className="bg-gray-500 rounded-full p-0.5">
+                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                      </svg>
+                    </div>
+                  )}
+                </button>
+
+                {showUserMenu && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white text-gray-900 rounded-xl shadow-lg border border-gray-100 py-2 z-50">
+                    {currentUser ? (
+                      <>
+                        <div className="px-4 py-2 text-sm text-gray-500 border-b border-gray-100">
+                          Signed in as<br/>
+                          <span className="font-medium text-gray-900">{currentUser.username || currentUser.email}</span>
+                        </div>
+                        <Link to="/dashboard" className="block px-4 py-2 text-sm hover:bg-gray-50" onClick={() => setShowUserMenu(false)}>
+                          Dashboard
+                        </Link>
+                        <Link to="/reservations" className="block px-4 py-2 text-sm hover:bg-gray-50" onClick={() => setShowUserMenu(false)}>
+                          My Reservations
+                        </Link>
+                        <button
+                          onClick={handleLogout}
+                          className="w-full text-left px-4 py-2 text-sm text-rose-600 hover:bg-rose-50"
+                        >
+                          Log out
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <Link to="/login" className="block px-4 py-2 text-sm hover:bg-gray-50" onClick={() => setShowUserMenu(false)}>
+                          Log in
+                        </Link>
+                        <Link to="/signup" className="block px-4 py-2 text-sm hover:bg-gray-50" onClick={() => setShowUserMenu(false)}>
+                          Sign up
+                        </Link>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </nav>
